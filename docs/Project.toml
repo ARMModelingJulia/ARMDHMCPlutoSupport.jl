@@ -1,0 +1,13 @@
+[deps]
+ARMDHMCPlutoSupport = "f32d72a8-9dcd-4a5b-b599-93138fc8e295"
+ARMModeling = "62108b4b-cccc-444c-9a2e-51eeb2b50409"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+
+[sources]
+ARMDHMCPlutoSupport = {path = ".."}
+ARMModeling = {path = "../../ARMModeling.jl"}
+
+[compat]
+ARMDHMCPlutoSupport = "0.1"
+ARMModeling = "0.1"
+Documenter = "1"
