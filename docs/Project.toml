@@ -5,7 +5,7 @@ Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 
 [sources]
 ARMDHMCPlutoSupport = {path = ".."}
-ARMModeling = {path = "../../ARMModeling.jl"}
+ARMModeling = {path = "../../ARMModeling"}
 
 [compat]
 ARMDHMCPlutoSupport = "0.1"

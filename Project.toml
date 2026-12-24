@@ -18,8 +18,9 @@ TransformedLogDensities = "f9bc47f6-f3f8-4f3b-ab21-f8bc73906f26"
 [weakdeps]
 CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
 
+# Only until ARMModeling is registered
 [sources]
-ARMModeling = {path = "../ARMModeling.jl"}
+ARMModeling = {path = "../ARMModeling"}
 
 [extensions]
 CmdStanExt = "CmdStan"
