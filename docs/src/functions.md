@@ -16,6 +16,7 @@ ARMDHMCPlutoSupport
 dhmc_sample
 DHMCResult
 OrderedVector
+as_interval
 ```
 
 ## Results
