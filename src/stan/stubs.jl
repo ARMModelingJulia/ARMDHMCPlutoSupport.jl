@@ -22,6 +22,9 @@ draws `post` (see `compare_posteriors`).
     reuses an executable it built earlier.
 * `fit`: the CmdStan.jl result; `model`: the compiled `StanModel`.
 
+`prog` can also be a `StanModel`, for example the `model` of an earlier result, to compare
+several fits of one program without compiling it again.
+
 Implemented in the CmdStan extension: needs `using CmdStan` and a CmdStan installation.
 """
 function compare_with_stan end

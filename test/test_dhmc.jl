@@ -22,6 +22,15 @@ loglik_terms(m::TestModel, θ) = logpdf.(Normal(θ.mu, θ.sigma), m.y)
         @test post.sigma == vec(A[:, :, 2])      # chains stacked
     end
 
+    @testset "posterior_df with added quantities" begin
+        p2 = posterior_df(θ -> (total = θ.mu + θ.b[1], S = θ.sigma .* [1 2; 3 4]), r)
+        @test names(p2) == [names(post); "total"; "S.1.1"; "S.2.1"; "S.1.2"; "S.2.2"]
+        @test p2[:, names(post)] == post
+        @test p2.total ≈ post.mu .+ post[:, "b.1"]
+        @test p2[:, "S.2.1"] ≈ 3 .* post.sigma
+        @test dhmc_elapsed(p2) == dhmc_elapsed(r)
+    end
+
     @testset "elapsed time" begin
         @test length(r.elapsed) == 2 && all(r.elapsed .> 0)
         @test dhmc_elapsed(r) == sum(r.elapsed)

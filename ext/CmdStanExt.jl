@@ -11,10 +11,14 @@ import ARMDHMCPlutoSupport: compare_with_stan
 using ARMDHMCPlutoSupport.DataFrames: DataFrame, insertcols!
 using CmdStan: StanModel, Sample, stan, stan_metadata
 
-function compare_with_stan(name::AbstractString, prog::AbstractString, data, post::DataFrame;
-        method = Sample(), params = Symbol.(names(post)), kwargs...)
+function compare_with_stan(name::AbstractString, prog::AbstractString, data, post::DataFrame; kwargs...)
     stan_name = replace(name, r"[^A-Za-z0-9_]" => "_") * "s"
     compile_s = @elapsed sm = StanModel(stan_name, prog)
+    compare_with_stan(name, sm, data, post; compile_s, kwargs...)
+end
+
+function compare_with_stan(name::AbstractString, sm::StanModel, data, post::DataFrame;
+        method = Sample(), params = Symbol.(names(post)), compile_s = 0.0, kwargs...)
     stan_s = @elapsed fit = stan(sm, method; data, kwargs...)
     comparison = insertcols!(compare_posteriors(post, posterior_df(fit), params;
         labels = ("dhmc", "stan")), 1, :model => name)

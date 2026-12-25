@@ -14,3 +14,31 @@ function posterior_df(r::DHMCResult)
     df = DataFrame(reshape(A, nd * nc, np), r.names)
     metadata!(df, "dhmc_elapsed", dhmc_elapsed(r); style = :note)
 end
+
+"""
+    posterior_df(f, r::DHMCResult) -> DataFrame
+
+The draws with the quantities of `f` added as columns, after the parameters. `f` gets the
+NamedTuple `θ` of parameters of a draw and returns a NamedTuple, as Stan's
+`transformed parameters` and `generated quantities` blocks do. A vector or matrix gives a
+column for each element (`"b.1"`, `"b.2"`, …).
+
+### Example
+```julia
+post = posterior_df(r) do θ
+    b = R_inv * θ.theta
+    (; b, a = θ.a_c - dot(x_mean, b))
+end
+```
+"""
+function posterior_df(f, r::DHMCResult)
+    df = posterior_df(r)
+    extra = [f(TransformVariables.transform(r.transformation, q))
+             for ch in r.chains for q in eachcol(ch.posterior_matrix)]
+    names = flat_names(first(extra))
+    values = reduce(hcat, flat_values.(extra))
+    for (name, column) in zip(names, eachrow(values))
+        df[!, name] = collect(column)
+    end
+    df
+end

@@ -31,6 +31,10 @@ end
         @test res.timing.dhmc_s == dhmc_elapsed(post)
         @test res.timing.stan_s > 0 && res.timing.stan_chains_s > 0 && res.timing.stan_compile_s >= 0
         @test res.model isa StanModel
+        # A second fit with the same program
+        again = compare_with_stan("again", res.model,
+            (N = nrow(kidiq), x = kidiq.mom_iq, y = kidiq.kid_score), post; seed = 2)
+        @test again.model === res.model && again.timing.stan_compile_s == 0
     else
         @info "CMDSTAN not set: skipping the comparison with Stan"
     end

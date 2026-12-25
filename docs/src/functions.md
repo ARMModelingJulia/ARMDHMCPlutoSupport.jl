@@ -22,6 +22,7 @@ OrderedVector
 
 ```@docs
 posterior_df(::DHMCResult)
+posterior_df(::Any, ::DHMCResult)
 draws_array
 dhmc_summary
 tree_summary
