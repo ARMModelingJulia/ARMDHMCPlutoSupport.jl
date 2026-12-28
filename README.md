@@ -16,13 +16,14 @@ To work through the book, you don't install this package yourself: use the [ARMD
 
 ## Installation (for updates or maintenance)
 
-The package is not registered yet. It expects ARMModeling.jl in the folder next to it, as in `~/.julia/dev/ARMModeling` and `~/.julia/dev/ARMDHMCPlutoSupport`:
+The package is in Julia's General registry:
 
 ```julia
 using Pkg
-Pkg.develop(path = expanduser("~/.julia/dev/ARMModeling"))
-Pkg.develop(path = expanduser("~/.julia/dev/ARMDHMCPlutoSupport"))
+Pkg.add("ARMDHMCPlutoSupport")
 ```
+
+To change the package, use `Pkg.develop("ARMDHMCPlutoSupport")` instead, which puts a copy in `~/.julia/dev/ARMDHMCPlutoSupport`.
 
 Julia 1.11 or later. The tests that compare with Stan run only when the environment variable `CMDSTAN` is set to the folder of a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40).
 
