@@ -30,9 +30,6 @@ jobs:
           - ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Until ARMModeling is registered: [sources] in Project.toml looks for it here
-      - name: Get ARMModeling
-        run: git clone --depth 1 https://github.com/ARMModelingJulia/ARMModeling.jl ../ARMModeling
 
       - uses: julia-actions/setup-julia@v3
         with:
@@ -67,9 +64,6 @@ jobs:
       statuses: write
     steps:
       - uses: actions/checkout@v7
-      # Until ARMModeling is registered: [sources] in Project.toml looks for it here
-      - name: Get ARMModeling
-        run: git clone --depth 1 https://github.com/ARMModelingJulia/ARMModeling.jl ../ARMModeling
       - uses: julia-actions/setup-julia@v3
         with:
           version: '1'
